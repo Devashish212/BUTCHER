@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>CO₂ Emission Predictor</title>
+  <script>
+    async function predictCO2() {
+      const make = document.getElementById("make").value;
+      const engine = document.getElementById("engine").value;
+
+      const response = await fetch("/predict", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ make: make, engine: engine })
+      });
+
+      const result = await response.json();
+      document.getElementById("output").innerText =
+        "Predicted CO₂ Emission: " + result.prediction + " g/km";
+    }
+  </script>
+</head>
+<body>
+  <h2>🚗 CO₂ Emission Predictor</h2>
+  <label>Enter Car Make (as number):</label><br>
+  <input type="number" id="make"><br><br>
+
+  <label>Enter Engine Size (in L):</label><br>
+  <input type="number" step="0.1" id="engine"><br><br>
+
+  <button onclick="predictCO2()">Predict</button>
+  <p id="output"></p>
+</body>
+</html>
